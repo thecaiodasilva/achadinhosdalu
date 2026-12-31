@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FBF9F7">
+  <title>Produto | Luiza Blue</title>
+  <meta name="description" content="Confira os detalhes deste achadinho da Luiza Blue.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Produto | Luiza Blue">
+  <meta property="og:description" content="Confira os detalhes deste achadinho da Luiza Blue.">
+  <meta property="og:image" content="./assets/luiza-blue-social.png">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./produtos.js"></script>
+  <script defer src="./loja.js"></script>
+  <script defer src="./produto-page.js"></script>
+</head>
+<body>
+  <a class="skip" href="#productMain">Pular para o produto</a>
+  <header class="header">
+    <div class="wrap top">
+      <a class="brand" href="./index.html#inicio"><span class="logo" aria-hidden="true">LB</span><span>Luiza Blue</span></a>
+      <form class="search" action="./index.html" role="search"><span aria-hidden="true">⌕</span><input name="busca" type="search" placeholder="Busque pelo nome ou código #01" aria-label="Buscar pelo nome ou código" enterkeyhint="search"></form>
+      <nav class="mainNav" aria-label="Navegação principal">
+        <a class="navLink" href="./index.html#catalog">Ofertas</a><a class="navLink" href="./index.html#stores">Plataformas</a><a class="navLink" href="./index.html#blog">Guias</a>
+        <a class="heartNav navHeart" href="./index.html?favoritos=1#catalog" aria-label="Meus favoritos">♡</a>
+        <a class="social" href="https://www.instagram.com/luizaazulinha/" target="_blank" rel="noopener noreferrer">@luizaazulinha ↗</a>
+      </nav>
+    </div>
+    <div class="wrap categories"><nav id="categoryNav" aria-label="Categorias"></nav><button id="next" type="button" aria-label="Mostrar próximas categorias">›</button></div>
+  </header>
+  <main class="wrap productMain" id="productMain">
+    <nav class="breadcrumb" aria-label="Caminho de navegação"><a href="./index.html">Início</a><span aria-hidden="true"> / </span><span id="crumb" aria-current="page">Produto</span></nav>
+    <div id="productContent"></div>
+    <section id="explore"><h2>Explore Mais Achadinhos</h2><div class="chips" id="relatedCategories"></div></section>
+  </main>
+  <footer><div class="wrap"><strong>Luiza Blue · @luizaazulinha</strong><p>Alguns links podem gerar comissão para a Luiza Blue, sem custo adicional para você. Preços e disponibilidade podem mudar.</p></div></footer>
+  <noscript>Ative o JavaScript para visualizar os detalhes do produto.</noscript>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FBF9F7">
+  <meta name="description" content="Achadinhos da Luiza Blue. Explore produtos por código, categoria e plataforma.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Luiza Blue">
+  <meta property="og:title" content="Luiza Blue | Achadinhos">
+  <meta property="og:description" content="Encontre o código do vídeo e explore os achadinhos da Luiza Blue na Shopee e TikTok Shop.">
+  <meta property="og:image" content="./assets/luiza-blue-social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Luiza Blue — catálogo de achadinhos">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Luiza Blue | Achadinhos</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./produtos.js"></script>
+  <script defer src="./loja.js"></script>
+  <script defer src="./script.js"></script>
+</head>
+<body>
+  <a class="skip" href="#catalog">Pular para o catálogo</a>
+  <header class="header">
+    <div class="wrap top">
+      <a class="brand" href="#inicio"><span class="logo" aria-hidden="true">LB</span><span>Luiza Blue</span></a>
+      <form id="searchForm" class="search" role="search"><span aria-hidden="true">⌕</span><input id="query" type="search" placeholder="Busque pelo nome ou código #01" aria-label="Buscar pelo nome ou código" enterkeyhint="search"></form>
+      <nav class="mainNav" aria-label="Navegação principal">
+        <button data-view="ofertas">Ofertas</button><button data-view="frete">Plataformas</button><button data-view="blog">Guias</button>
+        <button class="heartNav" data-view="favoritos" aria-label="Meus favoritos">♡</button>
+        <a class="social" href="https://www.instagram.com/luizaazulinha/" target="_blank" rel="noopener noreferrer">@luizaazulinha ↗</a>
+      </nav>
+    </div>
+    <div class="wrap categories"><nav id="categoryNav" aria-label="Categorias"></nav><button id="next" aria-label="Mostrar próximas categorias">›</button></div>
+  </header>
+  <main class="wrap" id="inicio">
+    <section class="hero">
+      <span class="deco d1" aria-hidden="true">✦</span><span class="deco d2" aria-hidden="true">♡</span>
+      <img class="heroArt" src="./assets/boutique.svg" width="480" height="310" alt="">
+      <div class="heroContent">
+        <h1>Achadinhos da <em>Luiza Blue</em></h1>
+        <p>Achadinhos selecionados pela Luiza Blue — digite o código do vídeo ou escolha uma categoria.</p>
+        <div class="actions"><button class="primaryButton" id="find">⌕ &nbsp; Buscar pelo código</button><a class="secondaryButton" href="#grupo">Acompanhar a Luiza ↗</a></div>
+      </div>
+    </section>
+    <section><h2>Buscas populares</h2><div id="chips" class="chips"></div></section>
+    <section id="catalog">
+      <div class="sectionHead"><h2 id="catalogTitle">Queridinhos da Luiza</h2><button class="textButton" id="all">Ver todos →</button></div>
+      <p class="demoNote" id="demoNote">Catálogo de exemplo. Preços, avaliações e links devem ser atualizados antes da publicação.</p>
+      <div class="filters">
+        <label>Plataforma <select id="platform"><option value="Todas">Todas</option><option>Shopee</option><option>Mercado Livre</option><option>TikTok Shop</option></select></label>
+        <label>Ordenar por <select id="sort"><option value="destaques">Destaques</option><option value="preco">Menor preço</option><option value="desconto">Maior desconto</option></select></label>
+        <button id="favorites" class="pill" aria-pressed="false">♡ Meus favoritos</button>
+      </div>
+      <p id="resultCount" class="sr" role="status" aria-live="polite"></p>
+      <div id="products" class="grid"></div>
+      <div id="empty" class="empty" hidden>Nenhum achadinho encontrado. <button class="textButton" id="reset">Limpar filtros</button></div>
+      <button class="load secondaryButton" id="load">Carregar mais produtos</button>
+    </section>
+    <section><h2>Achadinhos por categoria</h2><div id="categoryCards" class="categoryCards"></div></section>
+    <section><h2>Buscas populares</h2><div id="popular" class="categoryCards"></div></section>
+    <section><h2>Coleções especiais</h2><div id="collections" class="categoryCards"></div></section>
+    <section><h2>Plataformas</h2><div id="stores" class="chips"></div></section>
+    <section id="blog"><h2>Guias de compra</h2><div id="articles" class="categoryCards"></div></section>
+    <section class="group" id="grupo"><h2>Acompanhe a Luiza</h2><p>Encontre @luizaazulinha nas redes sociais.</p><div class="actions"><a class="primaryButton" href="https://www.instagram.com/luizaazulinha/" target="_blank" rel="noopener noreferrer">Instagram ↗</a><a class="secondaryButton" href="https://www.tiktok.com/@luizaazulinha" target="_blank" rel="noopener noreferrer">TikTok ↗</a></div></section>
+    <section class="copy"><h2>Como encontrar seus achadinhos</h2><p>Busque pelo código do vídeo, explore as categorias ou salve seus favoritos para consultar depois.</p></section>
+  </main>
+  <footer><div class="wrap"><strong>Luiza Blue · @luizaazulinha</strong><p>Alguns links podem gerar comissão para a Luiza Blue, sem custo adicional para você. Preços e disponibilidade podem mudar.</p><small>Favoritos armazenados neste navegador.</small></div></footer>
+  <dialog id="detail" aria-labelledby="detailTitle"><button id="close" aria-label="Fechar prévia">×</button><div id="detailBody"></div></dialog>
+</body>
+</html>
