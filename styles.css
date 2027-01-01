@@ -197,3 +197,46 @@ dialog::backdrop { background: rgb(19 33 44 / 60%); }
 @media (min-width: 960px) {
   .mainNav .navLink { display: inline-flex; }
 }
+
+/* Acesso ao grupo */
+.whatsappFloat {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 9999;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 56px;
+  padding: 0 18px;
+  border: 1px solid #1baa52;
+  border-radius: 999px;
+  background: #25d366;
+  color: #fff;
+  font-weight: 700;
+  text-shadow: 0 1px 2px #176c38;
+  box-shadow: 0 4px 14px rgb(24 90 48 / 24%);
+  touch-action: manipulation;
+}
+.whatsappFloat svg {
+  width: 26px;
+  height: 26px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.whatsappFloat:focus-visible { outline: 3px solid var(--primary-dark); outline-offset: 3px; }
+footer { padding-bottom: max(84px, env(safe-area-inset-bottom, 0px)); }
+/* O diálogo nativo ocupa a camada superior enquanto estiver aberto. */
+body:has(dialog[open]) .whatsappFloat { visibility: hidden; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .whatsappFloat { transition: transform 160ms var(--ease-out); }
+  .whatsappFloat:hover { transform: translateY(-3px) scale(1.03); }
+}
+@media (max-width: 599px) {
+  .whatsappFloat { width: 56px; height: 56px; padding: 0; }
+  .whatsappFloat span { display: none; }
+}

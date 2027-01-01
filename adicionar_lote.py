@@ -1,3 +1,4 @@
+from reclassificar import detectar_categoria
 import os
 import re
 from adicionar_produto import (
@@ -38,7 +39,7 @@ def main():
     for i, linha in enumerate(linhas, 1):
         partes = [p.strip() for p in linha.split("|")]
         link = partes[0]
-        categoria = partes[1] if len(partes) > 1 and partes[1] else CATEGORIA_PADRAO
+        categoria_forcada = partes[1] if len(partes) > 1 and partes[1] else None
 
         with open(PRODUTOS_JS, "r", encoding="utf-8") as f:
             conteudo_js = f.read()
@@ -58,6 +59,7 @@ def main():
             continue
 
         titulo = info["titulo"] or "Produto"
+	categoria = categoria_forcada or detectar_categoria(titulo, CATEGORIA_PADRAO)
         prod_id = slugify(titulo)
         codigo = proximo_codigo(conteudo_js)
         loja = detectar_loja(link)
