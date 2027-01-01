@@ -1,15 +1,31 @@
 :root {
   color-scheme: light;
-  --bg: #FBF9F7;
-  --surface: #FFFFFF;
-  --primary: #4A7C9B;
-  --primary-soft: #E6F0F6;
-  --primary-dark: #1F3A4D;
-  --accent: #E86F8A;
-  --text: #24292F;
-  --muted: #6B7280;
-  --border: #E5E7EB;
-  --shadow: 0 3px 12px rgb(31 58 77 / 7%);
+  --color-gallery-ivory: #FBFBFB;
+  --color-paper-white: #FFFFFF;
+  --color-ink-navy: #0B1420;
+  --color-charcoal: #222222;
+  --color-muted-graphite: #5B5B5B;
+  --color-shop-violet: #5433EB;
+  --color-electric-blue: #3B82F6;
+  --color-coral-signal: #FF8A80;
+  --color-magenta-stream: #D13CFF;
+  --color-soft-rule: #EFEFEF;
+  --color-quiet-gray: #C9C9C9;
+  --bg: var(--color-gallery-ivory);
+  --surface: var(--color-paper-white);
+  --surface-strong: #f5f3ff;
+  --text: var(--color-charcoal);
+  --text-muted: var(--color-muted-graphite);
+  --primary: var(--color-shop-violet);
+  --primary-soft: var(--surface-strong);
+  --primary-dark: var(--color-ink-navy);
+  --accent: var(--color-coral-signal);
+  --muted: var(--text-muted);
+  --border: var(--color-soft-rule);
+  --display-font: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --body-font: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --shadow: 0 4px 16px rgb(11 20 32 / 5%);
+  --shadow-raised: 0 8px 22px rgb(11 20 32 / 9%);
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 *, *::before, *::after { box-sizing: border-box; }
@@ -239,4 +255,162 @@ body:has(dialog[open]) .whatsappFloat { visibility: hidden; }
 @media (max-width: 599px) {
   .whatsappFloat { width: 56px; height: 56px; padding: 0; }
   .whatsappFloat span { display: none; }
+}
+
+/* Shops Mini */
+body { font: 400 1rem/1.55 var(--body-font); }
+h1, h2, h3, .brand, .logo, .price, footer strong {
+  font-family: var(--display-font);
+  color: var(--color-ink-navy);
+  letter-spacing: -.03em;
+}
+h2 { font-weight: 800; }
+.brand { font: 800 1.55rem/1 var(--display-font); color: var(--primary); }
+.logo {
+  font: 800 1.05rem var(--display-font);
+  border: 0;
+  border-radius: 12px;
+  background: var(--primary);
+  color: white;
+}
+.wrap { width: min(100%, 1440px); }
+.header { border-color: var(--border); box-shadow: none; }
+.search, .filters select, .manualCopy input {
+  border: 1px solid var(--color-quiet-gray);
+  border-radius: 16px;
+  background: var(--surface);
+}
+.hero {
+  border: 1px solid var(--border);
+  border-radius: 40px;
+  background: radial-gradient(ellipse at 92% 0%, #eee8ff, transparent 52%), var(--surface);
+  box-shadow: none;
+}
+.hero h1 {
+  font: 800 clamp(2.2rem, 6vw, 5rem)/1.03 var(--display-font);
+  letter-spacing: -.03em;
+  color: var(--color-ink-navy);
+}
+.hero h1 em { color: var(--primary); font-style: normal; font-weight: 800; }
+.hero p, .group p { color: var(--text-muted); }
+.deco { color: var(--primary); }
+.pill, .chips button, .primaryButton, .secondaryButton, .offer { border-radius: 9999px; }
+.pill, .chips button { background: var(--surface); color: var(--text); border-color: var(--color-quiet-gray); }
+.pill[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: white; }
+.primaryButton { background: var(--primary); color: white; box-shadow: none; }
+.secondaryButton { background: var(--surface); color: var(--color-ink-navy); border-color: var(--color-quiet-gray); }
+.card, .productPhoto { border-radius: 24px; border: 1px solid var(--border); }
+.card, .tile, .group, .worth, dialog { box-shadow: none; }
+.photo, .productPhoto, .detailimg { background: var(--color-gallery-ivory); }
+.info { padding: 14px; }
+.info h3, .productInfo h1 { font-family: var(--display-font); font-weight: 700; }
+.productInfo h1 { color: var(--color-ink-navy); }
+.price { font: 800 1.3rem/1.3 var(--display-font); color: var(--color-ink-navy); }
+.productInfo .price { font-size: clamp(1.8rem, 4vw, 2.6rem); }
+.badge, .code, .tag, .official { border-radius: 12px; }
+.badge { background: var(--accent); color: var(--color-ink-navy); }
+.tag, .official, .tile { background: var(--surface-strong); color: var(--color-ink-navy); }
+.fav, .mainNav .heartNav { color: var(--primary); }
+.empty, .tile, .worth, dialog { border-radius: 24px; }
+.group { border-radius: 40px; background: var(--surface-strong); }
+dialog::backdrop { background: rgb(11 20 32 / 48%); }
+.textButton, .breadcrumb a { color: var(--primary); }
+.offer.tiktok, .offer.other { background: var(--primary); color: white; }
+:focus-visible { outline: 3px solid var(--color-shop-violet); outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .card, .tile, .primaryButton, .secondaryButton, .pill, .chips button, .offer {
+    transition: transform 160ms var(--ease-out);
+  }
+  .card:hover, .tile:hover, .primaryButton:hover, .secondaryButton:hover, .pill:hover, .chips button:hover, .offer:hover {
+    transform: translateY(-2px);
+  }
+  .card:hover { box-shadow: var(--shadow-raised); }
+  .secondaryButton:hover, .textButton:hover { color: var(--primary); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .primaryButton:active, .secondaryButton:active, .pill:active, .offer:active { transform: scale(.98); }
+}
+@media (max-width: 767px) {
+  .top { flex-wrap: wrap; gap: 6px 10px; }
+  .search { order: 3; flex: 1 0 100%; max-width: none; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .info { padding: 10px; }
+  .chips, .filters, .categoryCards, .filters label { min-width: 0; }
+  .hero { padding: 24px 16px; }
+  .productLayout { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+/* Shops Mini — movimento editorial */
+:root { --spring: cubic-bezier(.22, 1, .36, 1); }
+.hero h1 { font-size: clamp(2.5rem, 7vw, 6.5rem); line-height: .98; letter-spacing: -.035em; }
+h2, .productInfo h1 { letter-spacing: -.035em; }
+.header {
+  background: rgb(255 255 255 / 94%);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+.header.is-scrolled { border-bottom-color: var(--color-quiet-gray); }
+.hero { isolation: isolate; }
+.heroArt, .deco { --float-distance: 5px; }
+.shopMarquee {
+  margin-top: 16px;
+  overflow: hidden;
+  border-radius: 9999px;
+  background: linear-gradient(105deg, #5433eb, #7041e9 60%, #ae29d1);
+  color: white;
+  padding-block: 8px;
+}
+.marqueeTrack, .marqueeGroup { display: flex; align-items: center; }
+.marqueeTrack { width: max-content; }
+.marqueeGroup { justify-content: space-around; gap: 24px; min-width: 100vw; padding-inline: 16px; }
+.marqueeGroup span { font-size: .8rem; font-weight: 700; white-space: nowrap; }
+.marqueeGroup b { color: #ffb7e9; }
+.card { overflow: hidden; }
+.photo img { transform: translateZ(0); }
+.reveal-pending { opacity: 0; transform: translateY(16px) scale(.96); }
+@media (prefers-reduced-motion: no-preference) {
+  .is-revealed {
+    animation: shop-reveal 540ms var(--spring) var(--reveal-delay, 0ms) both;
+  }
+  @keyframes shop-reveal {
+    from { opacity: 0; transform: translateY(16px) scale(.96); }
+    to { opacity: 1; transform: none; }
+  }
+  .marqueeTrack { animation: shop-marquee 32s linear infinite; }
+  .shopMarquee:hover .marqueeTrack { animation-play-state: paused; }
+  @keyframes shop-marquee { to { transform: translateX(-50%); } }
+  .heroArt, .deco { animation: float 5s ease-in-out infinite; }
+  .d2 { animation-delay: -2s; }
+  @keyframes float {
+    0%, 100% { transform: translate3d(0, var(--hero-shift, 0px), 0); }
+    50% { transform: translate3d(0, calc(var(--hero-shift, 0px) - var(--float-distance)), 0); }
+  }
+  .card, .photo img, .primaryButton, .secondaryButton, .pill, .chips button, .offer, .tile {
+    transition: transform 220ms var(--spring);
+  }
+  .primaryButton:active, .secondaryButton:active, .pill:active, .chips button:active, .offer:active {
+    transform: scale(.97);
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .card:not(.is-revealed):hover { transform: translateY(-3px); }
+  .card.is-revealed:hover { animation: none; transform: translateY(-3px); }
+  .card:hover .photo img { transform: scale(1.04); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal-pending { opacity: 1; transform: none; }
+}
+@media (max-width: 767px) {
+  .hero h1 { font-size: clamp(2.25rem, 9vw, 3.75rem); }
+  .shopMarquee { margin-top: 12px; }
+}
+
+/* O foco por teclado fica visível imediatamente durante a entrada. */
+.is-revealed:focus-within, .reveal-pending:focus-within {
+  animation: none;
+  opacity: 1;
+  transform: none;
 }

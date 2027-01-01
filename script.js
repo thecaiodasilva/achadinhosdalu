@@ -226,3 +226,82 @@
   window.addEventListener('storage',()=>{ favoritos=L.favorites(); historico=lerHistorico(); renderBuscas(); render(); });
   render();
 })();
+
+/* Movimento progressivo da vitrine. O catálogo funciona sem esta camada. */
+(() => {
+  if (typeof window === 'undefined' || typeof document.querySelector !== 'function' ||
+      typeof window.matchMedia !== 'function') return;
+
+  const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const hero = document.querySelector('.hero');
+  const header = document.querySelector('.header');
+  const products = document.getElementById('products');
+  const targets = new Set();
+  let observer = null;
+  let frame = 0;
+
+  function updateScroll() {
+    frame = 0;
+    const y = Math.max(0, window.scrollY || 0);
+    header?.classList.toggle('is-scrolled', y > 8);
+    if (hero) {
+      const shift = preference.matches ? 0 : Math.min(y, 500) * 0.12;
+      hero.style.setProperty('--hero-shift', shift + 'px');
+    }
+  }
+
+  function onScroll() {
+    if (!frame) frame = window.requestAnimationFrame(updateScroll);
+  }
+
+  function reveal(element) {
+    element.classList.remove('reveal-pending');
+    element.classList.add('is-revealed');
+    observer?.unobserve(element);
+    targets.delete(element);
+  }
+
+  function watch(element, index = 0) {
+    if (!observer || !element || element.classList.contains('is-revealed') ||
+        targets.has(element)) return;
+    // Elementos já visíveis permanecem disponíveis imediatamente.
+    element.style.setProperty('--reveal-delay', Math.min(index % 5, 4) * 45 + 'ms');
+    element.classList.add('reveal-pending');
+    targets.add(element);
+    observer.observe(element);
+  }
+
+  function configureReveal() {
+    observer?.disconnect();
+    observer = null;
+    for (const element of [...targets]) reveal(element);
+    if (preference.matches || typeof window.IntersectionObserver !== 'function') return;
+    observer = new window.IntersectionObserver(entries => {
+      for (const entry of entries) if (entry.isIntersecting) reveal(entry.target);
+    }, { rootMargin: '0px 0px 40px 0px', threshold: 0.05 });
+    document.querySelectorAll('main > section:not(.hero) > h2, .sectionHead, .categoryCards > .tile, .card')
+      .forEach((element, index) => watch(element, index));
+  }
+
+  // A vitrine substitui os cards ao pesquisar, filtrar e carregar mais.
+  if (products && typeof window.MutationObserver === 'function') {
+    new window.MutationObserver(() => {
+      for (const element of [...targets]) {
+        if (!element.isConnected) { observer?.unobserve(element); targets.delete(element); }
+      }
+      products.querySelectorAll('.card').forEach((element, index) => watch(element, index));
+    }).observe(products, { childList: true });
+  }
+
+  document.addEventListener('focusin', event => {
+    const element = event.target.closest?.('.reveal-pending');
+    if (element) reveal(element);
+  });
+  preference.addEventListener?.('change', () => {
+    configureReveal();
+    updateScroll();
+  });
+  window.addEventListener('scroll', onScroll, { passive: true });
+  configureReveal();
+  updateScroll();
+})();

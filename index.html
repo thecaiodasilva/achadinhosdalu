@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#FBF9F7">
+  <meta name="theme-color" content="#FBFBFB">
   <meta name="description" content="Achadinhos da Luiza Blue. Explore produtos por código, categoria e plataforma.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
@@ -16,6 +16,9 @@
   <meta property="og:image:alt" content="Luiza Blue — catálogo de achadinhos">
   <meta name="twitter:card" content="summary_large_image">
   <title>Luiza Blue | Achadinhos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700;800&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css">
   <script defer src="./produtos.js"></script>
   <script defer src="./loja.js"></script>
@@ -45,6 +48,13 @@
         <div class="actions"><button class="primaryButton" id="find">⌕ &nbsp; Buscar pelo código</button><a class="secondaryButton" href="#grupo">Acompanhar a Luiza ↗</a></div>
       </div>
     </section>
+    <div class="shopMarquee">
+      <span class="sr">Achadinhos da Luiza · Busque pelo código · Explore as categorias</span>
+      <div class="marqueeTrack" aria-hidden="true">
+        <div class="marqueeGroup"><span>Achadinhos da Luiza</span><b>✦</b><span>Busque pelo código</span><b>✦</b><span>Explore as categorias</span><b>✦</b></div>
+        <div class="marqueeGroup"><span>Achadinhos da Luiza</span><b>✦</b><span>Busque pelo código</span><b>✦</b><span>Explore as categorias</span><b>✦</b></div>
+      </div>
+    </div>
     <section id="buscasPopulares" aria-labelledby="tituloBuscas"><h2 id="tituloBuscas">Buscas populares</h2><div id="chips" class="chips"></div></section>
     <section id="catalog">
       <div class="sectionHead"><h2 id="catalogTitle">Queridinhos da Luiza</h2><button class="textButton" id="all">Ver todos →</button></div>
