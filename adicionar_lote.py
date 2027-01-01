@@ -1,6 +1,4 @@
-from reclassificar import detectar_categoria
-import os
-import re
+﻿import os
 from adicionar_produto import (
     PRODUTOS_JS,
     detectar_loja,
@@ -10,9 +8,11 @@ from adicionar_produto import (
     baixar_e_salvar_webp,
     inserir_no_produtos_js,
 )
+from reclassificar import detectar_categoria
 
 ARQUIVO_LINKS = "links.txt"
 CATEGORIA_PADRAO = "Casa & Decor"
+
 
 def main():
     if not os.path.exists(PRODUTOS_JS):
@@ -59,7 +59,7 @@ def main():
             continue
 
         titulo = info["titulo"] or "Produto"
-	categoria = categoria_forcada or detectar_categoria(titulo, CATEGORIA_PADRAO)
+        categoria = categoria_forcada or detectar_categoria(titulo, CATEGORIA_PADRAO)
         prod_id = slugify(titulo)
         codigo = proximo_codigo(conteudo_js)
         loja = detectar_loja(link)
@@ -99,7 +99,7 @@ def main():
   }}"""
 
         inserir_no_produtos_js(bloco)
-        print(f"  [ok] {codigo} {titulo} | R$ {preco:.2f} (de {preco_orig_js}, -{desconto}%)")
+        print(f"  [ok] {codigo} {titulo} | {categoria} | R$ {preco:.2f} (de {preco_orig_js}, -{desconto}%)")
         adicionados += 1
 
     print("\n--- Resumo ---")
@@ -108,6 +108,7 @@ def main():
         with open("links_falha.txt", "w", encoding="utf-8") as f:
             f.write("\n".join(falhas) + "\n")
         print("Os links que falharam foram salvos em links_falha.txt para você revisar.")
+
 
 if __name__ == "__main__":
     main()
