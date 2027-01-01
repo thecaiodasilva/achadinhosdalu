@@ -45,14 +45,20 @@ def parse_preco_br(texto: str):
     cents = m.group(2) or "00"
     return float(f"{inteiro}.{cents}")
 
+
+
+
+
 def baixar_e_salvar_webp(url_img: str, nome_base: str) -> str:
+	if "mlstatic.com" in url:
+        url = re.sub(r"-[A-Z]{1,2}\.(jpg|jpeg|webp|png)$", r"-O.\1", url)
     os.makedirs(PASTA_ASSETS, exist_ok=True)
     caminho = os.path.join(PASTA_ASSETS, f"{nome_base}.webp")
     resp = requests.get(url_img, headers=HEADERS, timeout=15)
     resp.raise_for_status()
     img = Image.open(BytesIO(resp.content)).convert("RGB")
     img.thumbnail((900, 900))
-    img.save(caminho, "WEBP", quality=82, method=6)
+    img.save(caminho, "WEBP", quality=90, method=6)
     return f"./assets/{nome_base}.webp"
 
 def extrair_metadados(url: str) -> dict:
