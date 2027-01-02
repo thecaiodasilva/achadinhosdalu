@@ -50,7 +50,7 @@ def parse_preco_br(texto: str):
 
 
 def baixar_e_salvar_webp(url_img: str, nome_base: str) -> str:
-	if "mlstatic.com" in url:
+    if "mlstatic.com" in url:
         url = re.sub(r"-[A-Z]{1,2}\.(jpg|jpeg|webp|png)$", r"-O.\1", url)
     os.makedirs(PASTA_ASSETS, exist_ok=True)
     caminho = os.path.join(PASTA_ASSETS, f"{nome_base}.webp")
@@ -242,4 +242,5 @@ def main():
             print(f"[ok] Imagem salva em {caminho_img}")
         except Exception as e:
             print(f"[aviso] Falha ao baixar imagem ({e}). Usando URL direta.")
+
 
